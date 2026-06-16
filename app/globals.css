@@ -1,0 +1,152 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-ui);
+  --font-mono: var(--font-mono-ui);
+  --font-heading: var(--font-ui);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-link: var(--link); /* Added custom link utility */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --font-ui: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono-ui: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  
+  /* Background & Canvas */
+  --background: #FFFFFF;
+  --foreground: #1A1A2E;
+  
+  /* Cards & Popovers */
+  --card: #FFFFFF;
+  --card-foreground: #1A1A2E;
+  --popover: #FFFFFF;
+  --popover-foreground: #1A1A2E;
+  
+  /* Brand Tokens */
+  --primary: #0A1628;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E2E2E2;
+  --secondary-foreground: #1A1A2E;
+  --accent: #C4D600;
+  --accent-foreground: #0A1628;
+  --link: #3B9DF5;
+  
+  /* UI Elements */
+  --muted: #F4F4F5;
+  --muted-foreground: #71717A;
+  --destructive: #DC2626; 
+  --border: #E2E2E2;
+  --input: #E2E2E2;
+  --ring: #3B9DF5;
+  
+  /* Chart Fallbacks */
+  --chart-1: #0A1628;
+  --chart-2: #3B9DF5;
+  --chart-3: #C4D600;
+  --chart-4: #E2E2E2;
+  --chart-5: #1A1A2E;
+  --radius: 0.625rem;
+  
+  /* Sidebar Specifics — dark navy panel */
+  --sidebar: #0A1628;
+  --sidebar-foreground: #E2E8F0;
+  --sidebar-primary: #C4D600;
+  --sidebar-primary-foreground: #0A1628;
+  --sidebar-accent: #1E2D42;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #1E2D42;
+  --sidebar-ring: #C4D600;
+}
+
+.dark {
+  /* Dark Mode Adjustments for Contrast */
+  --background: #050B14; /* Deeper navy canvas */
+  --foreground: #FFFFFF;
+  
+  --card: #0A1628; /* Base Navy for structural blocks */
+  --card-foreground: #FFFFFF;
+  --popover: #0A1628;
+  --popover-foreground: #FFFFFF;
+  
+  /* Swap roles for dark mode readability if needed */
+  --primary: #C4D600; /* Inverted for visible CTA buttons */
+  --primary-foreground: #0A1628;
+  --secondary: #1E2D42;
+  --secondary-foreground: #FFFFFF;
+  --accent: #0A1628;
+  --accent-foreground: #FFFFFF;
+  --link: #3B9DF5;
+  
+  --muted: #1E2D42;
+  --muted-foreground: #A1A1AA;
+  --border: #1E2D42;
+  --input: #1E2D42;
+  --ring: #3B9DF5;
+  
+  --sidebar: #050B14;
+  --sidebar-foreground: #FFFFFF;
+  --sidebar-primary: #C4D600;
+  --sidebar-primary-foreground: #0A1628;
+  --sidebar-accent: #1E2D42;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #1E2D42;
+  --sidebar-ring: #3B9DF5;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply min-h-svh bg-background text-[15px] leading-6 text-foreground antialiased;
+  }
+  html {
+    @apply font-sans;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply tracking-normal;
+  }
+}
